@@ -1,0 +1,1857 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- TODO: Page title shown in the browser tab -->
+    <title>DiGSeg | TODO Affiliation</title>
+    <!-- TODO: One-line description used by search engines and link previews -->
+    <meta name="description" content="DiGSeg: TODO one-sentence summary of the paper.">
+    <meta property="og:title" content="DiGSeg | TODO Affiliation">
+    <meta property="og:description" content="TODO short description for social link previews.">
+    <meta property="og:image" content="files/images/teaser.png">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="files/images/teaser.png">
+    <link rel="icon" type="image/png" href="files/images/logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        /* ===== Theme tokens ===== */
+        :root {
+            --bg: #0b1020;
+            --bg-soft: #11182e;
+            --paper: #f6f7fb;
+            --card: #ffffff;
+            --ink: #0f1424;
+            --ink-soft: #4a5169;
+            --muted: #8b91a7;
+            --line: #e6e8f0;
+            --brand: #6366f1;
+            --brand-2: #a855f7;
+            --accent: #22d3ee;
+            --grad: linear-gradient(120deg, #6366f1 0%, #a855f7 60%, #ec4899 100%);
+            --radius: 18px;
+            --shadow: 0 10px 40px rgba(20, 18, 60, 0.10);
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 80px;
+        }
+
+        body {
+            background: var(--paper);
+            color: var(--ink);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, h3, .display {
+            font-family: 'Space Grotesk', 'Inter', sans-serif;
+            letter-spacing: -0.02em;
+        }
+
+        .container {
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        section {
+            padding: 88px 0;
+        }
+
+        a { color: inherit; }
+
+        /* ===== Top bar nav (logo left / links right) ===== */
+        .nav {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(246, 247, 251, 0.8);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid transparent;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .nav.scrolled {
+            border-color: var(--line);
+            box-shadow: 0 6px 24px rgba(20, 18, 60, 0.05);
+        }
+
+        .nav-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 12px 0;
+        }
+
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            font-size: 1.05rem;
+            color: var(--ink);
+            text-decoration: none;
+        }
+
+        .nav-brand img { height: 26px; width: auto; }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            overflow-x: auto;
+            scrollbar-width: none;
+        }
+
+        .nav-links::-webkit-scrollbar { display: none; }
+
+        .nav-link {
+            padding: 8px 14px;
+            border-radius: 10px;
+            font-size: 0.86rem;
+            font-weight: 500;
+            color: var(--ink-soft);
+            text-decoration: none;
+            white-space: nowrap;
+            transition: all 0.2s ease;
+        }
+
+        .nav-link:hover { color: var(--ink); background: rgba(99, 102, 241, 0.08); }
+
+        .nav-link.active {
+            color: var(--brand);
+            background: rgba(99, 102, 241, 0.12);
+            font-weight: 600;
+        }
+
+        /* ===== Hero (dark) ===== */
+        .hero {
+            position: relative;
+            text-align: center;
+            color: #eef0fb;
+            background: radial-gradient(1100px 520px at 50% -10%, #25204a 0%, var(--bg) 60%);
+            padding: 96px 24px 104px;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+            background-size: 44px 44px;
+            mask-image: radial-gradient(700px 420px at 50% 0%, #000 35%, transparent 75%);
+            pointer-events: none;
+        }
+
+        .hero > * { position: relative; z-index: 1; }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            color: #c9cdf2;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            padding: 6px 14px;
+            border-radius: 999px;
+            margin-bottom: 26px;
+        }
+
+        .hero-logo { width: 78px; height: auto; margin-bottom: 20px; }
+
+        .hero-title {
+            font-size: clamp(3rem, 8vw, 6rem);
+            font-weight: 700;
+            line-height: 0.98;
+            margin-bottom: 18px;
+            background: linear-gradient(180deg, #ffffff 0%, #b8bdf0 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1.15rem, 2.6vw, 1.7rem);
+            font-weight: 500;
+            color: #b6bbdd;
+            line-height: 1.45;
+            max-width: 760px;
+            margin: 0 auto 18px;
+        }
+
+        .hero-authors {
+            font-size: 0.95rem;
+            color: #9aa0c7;
+            max-width: 800px;
+            margin: 0 auto 30px;
+            line-height: 1.8;
+        }
+
+        .hero-authors strong { color: #eef0fb; font-weight: 600; }
+
+        .author-link {
+            text-decoration: none;
+            border-bottom: 1px solid rgba(168, 85, 247, 0.5);
+            transition: border-color 0.2s ease, color 0.2s ease;
+        }
+
+        .author-link:hover strong { color: #c4b5fd; }
+        .author-link:hover { border-color: #c4b5fd; }
+
+        .hero-btns {
+            display: inline-flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 13px 26px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 0.92rem;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            border: 1px solid transparent;
+        }
+
+        .btn-primary {
+            background: var(--grad);
+            color: #fff;
+            box-shadow: 0 10px 30px rgba(124, 92, 255, 0.35);
+        }
+
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 16px 38px rgba(124, 92, 255, 0.45); }
+
+        .btn-ghost {
+            background: rgba(255, 255, 255, 0.06);
+            color: #eef0fb;
+            border-color: rgba(255, 255, 255, 0.18);
+        }
+
+        .btn-ghost:hover { background: rgba(255, 255, 255, 0.12); transform: translateY(-2px); }
+
+        /* ===== Section headers (left aligned w/ accent bar) ===== */
+        .sec-head { margin-bottom: 40px; }
+
+        .sec-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--brand);
+            margin-bottom: 10px;
+        }
+
+        .sec-eyebrow::before {
+            content: '';
+            width: 26px;
+            height: 3px;
+            border-radius: 3px;
+            background: var(--grad);
+        }
+
+        .sec-title {
+            font-size: clamp(1.7rem, 3.6vw, 2.4rem);
+            font-weight: 700;
+            color: var(--ink);
+        }
+
+        .sec-desc {
+            color: var(--ink-soft);
+            font-size: 1rem;
+            max-width: 760px;
+            margin-top: 10px;
+        }
+
+        .subhead {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--ink);
+            margin: 40px 0 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .subhead::before {
+            content: '';
+            width: 8px;
+            height: 8px;
+            border-radius: 3px;
+            background: var(--grad);
+        }
+
+        /* ===== Feature cards (numbered, top gradient bar) ===== */
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 22px;
+            margin-bottom: 56px;
+        }
+
+        .feature-card {
+            position: relative;
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            padding: 28px 24px 24px;
+            overflow: hidden;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--grad);
+        }
+
+        .feature-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+
+        .feature-num {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--brand);
+            background: rgba(99, 102, 241, 0.1);
+            width: 34px;
+            height: 34px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+            margin-bottom: 14px;
+        }
+
+        .feature-card h3 { font-size: 1.05rem; margin-bottom: 8px; color: var(--ink); }
+        .feature-card p { font-size: 0.92rem; color: var(--ink-soft); }
+
+        /* ===== Figure block ===== */
+        .figure {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            padding: 16px;
+            box-shadow: var(--shadow);
+        }
+
+        .figure img { width: 100%; display: block; border-radius: 10px; }
+
+        .figure figcaption {
+            font-size: 0.85rem;
+            color: var(--muted);
+            text-align: center;
+            margin-top: 12px;
+        }
+
+        /* ===== Abstract ===== */
+        .abstract {
+            margin-top: 56px;
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-left: 4px solid var(--brand);
+            border-radius: var(--radius);
+            padding: 32px 34px;
+            max-width: 920px;
+        }
+
+        .abstract h3 { font-size: 1.15rem; margin-bottom: 12px; }
+        .abstract p { color: var(--ink-soft); font-size: 0.96rem; line-height: 1.85; }
+
+        /* ===== Tabs (capabilities) ===== */
+        .tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 28px;
+        }
+
+        .tab-btn {
+            padding: 10px 18px;
+            border: 1px solid var(--line);
+            background: var(--card);
+            border-radius: 999px;
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 600;
+            font-size: 0.88rem;
+            color: var(--ink-soft);
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .tab-btn:hover { color: var(--ink); border-color: #cbd0e2; }
+
+        .tab-btn.active {
+            color: #fff;
+            background: var(--grad);
+            border-color: transparent;
+            box-shadow: 0 8px 22px rgba(124, 92, 255, 0.28);
+        }
+
+        .tab-panel { display: none; }
+        .tab-panel.active { display: block; animation: fadeUp 0.4s ease; }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ===== Reveal grid (hover input -> prediction) ===== */
+        .reveal-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 18px;
+        }
+
+        .reveal-card {
+            position: relative;
+            border-radius: 14px;
+            overflow: hidden;
+            cursor: pointer;
+            border: 1px solid var(--line);
+            background: #eef0f6;
+            aspect-ratio: 4 / 3;
+            box-shadow: 0 2px 10px rgba(20, 18, 60, 0.05);
+            transition: box-shadow 0.3s ease, transform 0.3s ease;
+        }
+
+        .reveal-card:hover { box-shadow: 0 14px 34px rgba(20, 18, 60, 0.14); transform: translateY(-3px); }
+
+        .reveal-card > img,
+        .reveal-card .prediction img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .reveal-card .prediction {
+            position: absolute;
+            inset: 0;
+            background: #fff;
+            opacity: 0;
+            transition: opacity 0.45s ease;
+        }
+
+        .reveal-card:hover .prediction,
+        .reveal-card.tapped .prediction { opacity: 1; }
+
+        .reveal-label {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            z-index: 2;
+            padding: 5px 12px;
+            border-radius: 8px;
+            font-size: 0.72rem;
+            font-weight: 600;
+            color: #fff;
+            background: rgba(15, 20, 36, 0.66);
+            backdrop-filter: blur(4px);
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .reveal-label.pred-label {
+            opacity: 0;
+            background: linear-gradient(120deg, var(--brand), var(--brand-2));
+        }
+
+        .reveal-card:hover .input-label,
+        .reveal-card.tapped .input-label { opacity: 0; }
+
+        .reveal-card:hover .pred-label,
+        .reveal-card.tapped .pred-label { opacity: 1; }
+
+        .reveal-cap {
+            grid-column: 1 / -1;
+            font-size: 0.82rem;
+            color: var(--ink-soft);
+            background: rgba(99, 102, 241, 0.06);
+            border-radius: 10px;
+            padding: 10px 14px;
+            font-family: 'SF Mono', 'Fira Code', monospace;
+        }
+
+        .hint {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--brand);
+            background: rgba(99, 102, 241, 0.08);
+            padding: 7px 16px;
+            border-radius: 999px;
+            margin-top: 22px;
+        }
+
+        .hint::before { content: '✨'; }
+
+        /* ===== Before / After compare slider ===== */
+        .compare {
+            position: relative;
+            max-width: 860px;
+            margin: 0 auto 8px;
+            border-radius: var(--radius);
+            overflow: hidden;
+            border: 1px solid var(--line);
+            box-shadow: var(--shadow);
+            aspect-ratio: 16 / 9;
+            user-select: none;
+            background: #eef0f6;
+        }
+
+        .compare img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            pointer-events: none;
+        }
+
+        .compare .cmp-after {
+            clip-path: inset(0 calc(100% - var(--pos, 50%)) 0 0);
+        }
+
+        .compare-handle {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: var(--pos, 50%);
+            width: 40px;
+            transform: translateX(-50%);
+            cursor: ew-resize;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 3;
+        }
+
+        .compare-handle::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            transform: translateX(-50%);
+            background: #fff;
+            box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.06);
+        }
+
+        .compare-knob {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: var(--grad);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+            z-index: 1;
+        }
+
+        .compare-tag {
+            position: absolute;
+            bottom: 12px;
+            padding: 4px 12px;
+            border-radius: 8px;
+            font-size: 0.72rem;
+            font-weight: 600;
+            color: #fff;
+            background: rgba(15, 20, 36, 0.66);
+            z-index: 2;
+        }
+
+        .compare-tag.in { left: 12px; }
+        .compare-tag.out { right: 12px; background: linear-gradient(120deg, var(--brand), var(--brand-2)); }
+
+        /* ===== Gallery / capability picks (click to load into comparator) ===== */
+        .gallery img.cmp-pick,
+        .reveal-card { cursor: pointer; }
+
+        .compare.flash { animation: cmpFlash 0.6s ease; }
+
+        @keyframes cmpFlash {
+            0% { box-shadow: 0 0 0 0 rgba(124, 92, 255, 0.6); }
+            100% { box-shadow: 0 0 0 16px rgba(124, 92, 255, 0); }
+        }
+
+        .gallery img.cmp-pick.selected {
+            outline: 3px solid var(--brand);
+            outline-offset: -3px;
+            box-shadow: 0 10px 30px rgba(124, 92, 255, 0.3);
+        }
+
+        .reveal-card.selected {
+            outline: 3px solid var(--brand);
+            outline-offset: -3px;
+            box-shadow: 0 10px 30px rgba(124, 92, 255, 0.3);
+        }
+
+        /* ===== Horizontal bar charts ===== */
+        .chart-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 22px;
+        }
+
+        .chart-card {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            padding: 26px;
+        }
+
+        .chart-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 20px;
+            gap: 10px;
+        }
+
+        .chart-title { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 0.98rem; }
+        .chart-metric { font-size: 0.72rem; color: var(--muted); white-space: nowrap; }
+
+        .hbar {
+            display: grid;
+            grid-template-columns: 116px 1fr 52px;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .hbar:last-child { margin-bottom: 0; }
+
+        .hbar-name {
+            font-size: 0.78rem;
+            color: var(--ink-soft);
+            text-align: right;
+            line-height: 1.25;
+        }
+
+        .hbar.ours .hbar-name { color: var(--ink); font-weight: 700; }
+
+        .hbar-track {
+            height: 18px;
+            background: #eef0f6;
+            border-radius: 999px;
+            overflow: hidden;
+        }
+
+        .hbar-fill {
+            height: 100%;
+            width: 0;
+            border-radius: 999px;
+            background: #c3c8db;
+            transition: width 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        .hbar-fill.second { background: #8b91a7; }
+        .hbar-fill.ours { background: var(--grad); }
+        .hbar-fill.faded {
+            background: repeating-linear-gradient(-45deg, #e3e6f0, #e3e6f0 5px, #d2d6e6 5px, #d2d6e6 10px);
+        }
+
+        .hbar-val {
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--ink-soft);
+            font-variant-numeric: tabular-nums;
+        }
+
+        .hbar.ours .hbar-val { color: var(--brand); }
+
+        .chart-note { margin-top: 16px; font-size: 0.72rem; color: var(--muted); }
+
+        /* ===== Result tables ===== */
+        .tbl-title { font-family:'Space Grotesk',sans-serif; font-size:0.95rem; font-weight:700; color:var(--ink); margin:26px 0 10px; }
+        .tbl-wrap { overflow-x:auto; border:1px solid var(--line); border-radius:14px; background:var(--card); box-shadow:var(--shadow); margin-bottom:8px; }
+        .rtable { width:100%; border-collapse:collapse; font-size:0.8rem; min-width:540px; }
+        .rtable th, .rtable td { padding:8px 12px; text-align:right; white-space:nowrap; border-bottom:1px solid var(--line); }
+        .rtable th:first-child, .rtable td:first-child { text-align:left; }
+        .rtable thead th { background:#eef0f7; color:var(--ink); font-weight:700; font-family:'Space Grotesk',sans-serif; position:sticky; top:0; }
+        .rtable tbody tr:hover { background:rgba(99,102,241,0.04); }
+        .rtable tbody tr:last-child td { border-bottom:none; }
+        .rtable tr.ours { background:rgba(99,102,241,0.10); }
+        .rtable tr.ours td { font-weight:700; color:var(--ink); }
+        .rtable tr.ours td:first-child { color:var(--brand); }
+        .rtable tr.imp td { color:#0f9d63; font-weight:700; font-size:0.74rem; background:rgba(16,185,129,0.06); }
+        .rtable tr.faded td { color:var(--muted); font-style:italic; background:repeating-linear-gradient(-45deg,rgba(0,0,0,0.012),rgba(0,0,0,0.012) 6px,transparent 6px,transparent 12px); }
+        .rtable tr.faded td:first-child { font-style:normal; }
+        .spec-tag { display:inline-block; font-style:normal; font-size:0.6rem; font-weight:700; letter-spacing:0.03em; text-transform:uppercase; color:var(--muted); background:rgba(139,145,167,0.14); border-radius:6px; padding:1px 6px; margin-left:6px; vertical-align:middle; }
+        .rtable .muted { color:var(--muted); }
+        .rtable .yes { color:#0f9d63; font-weight:700; }
+        .rtable .no { color:#c43d5a; font-weight:700; }
+        .tbl-note { font-size:0.8rem; color:var(--ink-soft); background:rgba(99,102,241,0.05); border-radius:10px; padding:10px 14px; margin:0 0 14px; max-width:760px; }
+        .ours-key { color:var(--brand); font-weight:700; }
+        .imp-key { color:#0f9d63; font-weight:700; }
+        .spec-key { color:var(--muted); font-weight:700; }
+
+        /* ===== Gallery (masonry-ish) ===== */
+        .gallery {
+            column-count: 3;
+            column-gap: 16px;
+        }
+
+        .gallery img {
+            width: 100%;
+            margin-bottom: 16px;
+            border-radius: 12px;
+            border: 1px solid var(--line);
+            display: block;
+            break-inside: avoid;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .gallery img:hover { transform: scale(1.02); box-shadow: var(--shadow); }
+
+        /* ===== Authors (chips) ===== */
+        .authors { background: var(--bg-soft); color: #eef0fb; }
+        .authors .sec-title { color: #fff; }
+        .authors .sec-eyebrow { color: #c9cdf2; }
+
+        .role-block { margin-bottom: 28px; }
+
+        .role-tag {
+            display: inline-block;
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: #c9cdf2;
+            margin-bottom: 12px;
+        }
+
+        .role-tag.lead {
+            color: #fff;
+            background: var(--grad);
+            padding: 4px 12px;
+            border-radius: 999px;
+        }
+
+        .name-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+
+        .name-chips span {
+            font-size: 0.9rem;
+            color: #d7dafc;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 6px 14px;
+            border-radius: 999px;
+        }
+
+        .name-chips span.lead { color: #fff; font-weight: 600; border-color: rgba(168, 85, 247, 0.5); }
+
+        .ack {
+            margin-top: 28px;
+            padding-top: 22px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.85rem;
+            color: #9aa0c7;
+            line-height: 1.7;
+            max-width: 920px;
+        }
+
+        /* ===== BibTeX ===== */
+        .bibtex {
+            position: relative;
+            background: #0e1430;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 14px;
+            padding: 22px;
+            max-width: 760px;
+        }
+
+        .bibtex pre {
+            font-family: 'SF Mono', 'Fira Code', monospace;
+            font-size: 0.8rem;
+            color: #c7ccf2;
+            white-space: pre-wrap;
+            line-height: 1.7;
+        }
+
+        .copy-btn {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            border-radius: 8px;
+            padding: 8px;
+            cursor: pointer;
+            display: flex;
+            transition: all 0.2s ease;
+        }
+
+        .copy-btn:hover { background: rgba(255, 255, 255, 0.2); }
+        .copy-btn svg { width: 16px; height: 16px; stroke: #c7ccf2; }
+        .copy-btn.copied { background: #10b981; }
+        .copy-btn.copied svg { stroke: #fff; }
+
+        /* ===== Footer ===== */
+        .footer {
+            background: var(--bg);
+            color: #8b91a7;
+            text-align: center;
+            padding: 36px 24px;
+            font-size: 0.82rem;
+        }
+
+        .footer img { height: 36px; margin-bottom: 14px; opacity: 0.85; }
+
+        /* ===== Animations ===== */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(18px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+        /* ===== Responsive ===== */
+        @media (max-width: 900px) {
+            .chart-grid { grid-template-columns: 1fr; }
+            .gallery { column-count: 2; }
+        }
+
+        @media (max-width: 600px) {
+            section { padding: 60px 0; }
+            .nav-brand span { display: none; }
+            .gallery { column-count: 1; }
+            .hbar { grid-template-columns: 88px 1fr 44px; gap: 8px; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ============================================================== -->
+    <!-- ===== NAVIGATION (logo left / links right) ===== -->
+    <!-- ============================================================== -->
+    <nav class="nav" id="main-nav">
+        <div class="nav-inner container">
+            <a href="#top" class="nav-brand">
+                <!-- TODO: project logo -->
+                <!-- <img src="files/images/logo.png" alt="DiGSeg logo"> -->
+                <span>DiGSeg</span>
+            </a>
+            <div class="nav-links">
+                <a href="#overview" class="nav-link active">Overview</a>
+                <a href="#method" class="nav-link">Method</a>
+                <a href="#capabilities" class="nav-link">Capabilities</a>
+                <a href="#gallery" class="nav-link">Gallery</a>
+                <a href="#results" class="nav-link">Results</a>
+                <a href="#authors" class="nav-link">Authors</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ============================================================== -->
+    <!-- ===== HERO (dark) ===== -->
+    <!-- ============================================================== -->
+    <header class="hero" id="top">
+        <span class="hero-badge">Preprint / 2026</span>
+        <br>
+        <!-- TODO: replace with your project logo (or delete this img) -->
+        <!-- <img src="files/images/logo.png" alt="DiGSeg logo" class="hero-logo"> -->
+        <h1 class="hero-title">DiGSeg</h1>
+        <p class="hero-subtitle">Diffusion Model as a Generalist Segmentation Learner</p>
+        <!-- TODO: author line (use <strong> for highlighted names) -->
+        <p class="hero-authors">
+            <a href="https://wang-haoxiao.github.io/" target="_blank" class="author-link"><strong>Haoxiao Wang</strong></a><sup>*&dagger;1</sup>,
+            Antao Xiang<sup>*2</sup>,
+            Haiyang Sun<sup>*1</sup>,
+            Peilin Sun<sup>3</sup>,
+            <a href="https://david-pigeon.github.io/" target="_blank" class="author-link">Changhao Pan</a><sup>1</sup>,
+            Yifu Chen<sup>1</sup>,
+            Minjie Hong<sup>1</sup>,
+            <a href="https://lhmd.top/" target="_blank" class="author-link">Weijie Wang</a><sup>1</sup>,
+            Shuang Chen<sup>1</sup>,
+            Yue Chen<sup>4</sup>,
+            <a href="https://person.zju.edu.cn/zhaozhou" target="_blank" class="author-link"><strong>Zhou Zhao</strong></a><sup>&ddagger;1</sup>
+            <br>
+            <sup>1</sup>Zhejiang University &nbsp;&nbsp; <sup>2</sup>South China University of Technology <br>
+            <sup>3</sup>Nanjing University <sup>4</sup>Peking University
+            <br>                                                                                                            
+            <span style="font-size: 0.85rem; color: #7e84a8;">                                                              
+                <sup>*</sup>Equal contribution &nbsp;&nbsp;                                                                 
+                <sup>&dagger;</sup>Project lead &nbsp;&nbsp;  
+                <sup>&ddagger;</sup>Corresponding author                                                              
+            </span> 
+        </p>
+        <div class="hero-btns">
+            <a href="https://arxiv.org/abs/2604.24575" class="btn btn-primary" target="_blank">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                    <polyline points="14 2 14 8 20 8" />
+                </svg>
+                Paper
+            </a>
+            <!-- TODO: update or delete these -->
+            <a href="#" class="btn btn-ghost" target="_blank">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="16 18 22 12 16 6" /><polyline points="8 6 2 12 8 18" />
+                </svg>
+                Code
+            </a>
+            <!-- <a href="#" class="btn btn-ghost" target="_blank">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <ellipse cx="12" cy="5" rx="9" ry="3" /><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3" />
+                    <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5" />
+                </svg>
+                Dataset
+            </a> -->
+        </div>
+    </header>
+
+    <!-- ============================================================== -->
+    <!-- ===== OVERVIEW ===== -->
+    <!-- ============================================================== -->
+    <section id="overview">
+        <div class="container">
+            <div class="sec-head">
+                <span class="sec-eyebrow">Overview</span>
+                <h2 class="sec-title">What is DiGSeg?</h2>
+                <p class="sec-desc"><strong>TL;DR:</strong> DiGSeg repurposes a pretrained diffusion model into a single generalist segmenter, driven by text prompts for semantic and open-vocabulary segmentation &mdash; reaching state-of-the-art on standard benchmarks and transferring across domains (medical, remote sensing, agriculture) with no domain-specific architecture changes.</p>
+            </div>
+
+            <!-- Numbered feature cards -->
+            <div class="feature-grid">
+                <div class="feature-card fade-in">
+                    <div class="feature-num">01</div>
+                    <h3>State-of-the-art segmentation</h3>
+                    <p>SOTA on standard semantic segmentation, with strong open-vocabulary and cross-domain transfer.</p>
+                </div>
+                <div class="feature-card fade-in">
+                    <div class="feature-num">02</div>
+                    <h3>Diffusion priors for segmentation</h3>
+                    <p>Repurposes a pretrained diffusion U-Net, conditioned on image latents and a CLIP-aligned text pathway.</p>
+                </div>
+                <div class="feature-card fade-in">
+                    <div class="feature-num">03</div>
+                    <h3>Generation meets understanding</h3>
+                    <p>One diffusion backbone generalizes across tasks and domains&mdash;no per-domain architecture changes.</p>
+                </div>
+            </div>
+
+            <!-- Teaser figure -->
+            <figure class="figure fade-in">
+                <!-- TODO: replace files/images/teaser.png -->
+                <img src="files/images/teaser.png" alt="DiGSeg teaser">
+                <figcaption>DiGSeg turns a pretrained diffusion model into one generalist segmenter&mdash;semantic, open-vocabulary, and cross-domain.</figcaption>
+            </figure>
+
+            <!-- Abstract -->
+            <div class="abstract fade-in">
+                <h3>Abstract</h3>
+                <p>Diffusion models are primarily trained for image synthesis, yet their denoising trajectories encode rich, spatially aligned visual priors. In this paper, we demonstrate that these priors can be utilized for text-conditioned semantic and open-vocabulary segmentation, and this approach can be generalized to various downstream tasks to make a general-purpose diffusion segmentation framework. Concretely, we introduce DiGSeg (Diffusion Models as a Generalist Segmentation Learner), which repurposes a pretrained diffusion model into a unified segmentation framework. Our approach encodes the input image and ground-truth mask into the latent space and concatenates them as conditioning signals for the diffusion U-Net. A parallel CLIP-aligned text pathway injects language features across multiple scales, enabling the model to align textual queries with evolving visual representations. This design transforms an off-the-shelf diffusion backbone into a universal interface that produces structured segmentation masks conditioned on both appearance and arbitrary text prompts. Extensive experiments demonstrate state-of-the-art performance on standard semantic segmentation benchmarks, as well as strong open-vocabulary generalization and cross-domain transfer to medical, remote sensing, and agricultural scenarios&mdash;without domain-specific architectural customization. These results indicate that modern diffusion backbones can serve as generalist segmentation learners rather than pure generators, narrowing the gap between visual generation and visual understanding.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================== -->
+    <!-- ===== METHOD (architecture figure) ===== -->
+    <!-- ============================================================== -->
+    <section id="method" style="background: var(--card); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);">
+        <div class="container">
+            <div class="sec-head">
+                <span class="sec-eyebrow">Method</span>
+                <h2 class="sec-title">How it works</h2>
+                <!-- <p class="sec-desc">DiGSeg keeps the architecture of a pretrained diffusion model and only adapts it for segmentation. The input image and its ground-truth mask are encoded into the latent space and concatenated, so the mask is denoised as a structured image conditioned on the scene&apos;s appearance. In parallel, a CLIP-aligned text pathway turns the query (a category name or an open-vocabulary phrase) into language features that are injected into the U-Net across multiple scales, letting the model align text with the evolving visual representation. Fine-tuned with segmentation-aware objectives, this exploits the strong spatial priors already encoded in the generative backbone, so at inference the same model produces consistent, high-quality masks from an image and an arbitrary text prompt&mdash;across semantic, open-vocabulary, and cross-domain settings with no task- or domain-specific modules.</p> -->
+                <!-- <p class="sec-desc"><strong>Training:</strong> paired images are encoded into latent space and, with text prompts, guide the diffusion U-Net to predict noise under an MSE objective. <strong>Inference:</strong> sampled noise is progressively denoised under text conditioning, then the VAE decoder reconstructs the final mask.</p> -->
+            </div>
+            <figure class="figure fade-in" style="background: var(--paper);">
+                <!-- TODO: replace files/images/method.png with your architecture diagram -->
+                <img src="./pipeline.png" alt="DiGSeg architecture">
+                <figcaption><strong>Training:</strong> paired images are encoded into latent space and, with text prompts, guide the diffusion U-Net to predict noise under an MSE objective. <strong>Inference:</strong> sampled noise is progressively denoised under text conditioning, then the VAE decoder reconstructs the final mask.</figcaption>
+            </figure>
+        </div>
+    </section>
+
+    <!-- ============================================================== -->
+    <!-- ===== CAPABILITIES (tabbed gallery + compare slider) ===== -->
+    <!-- ============================================================== -->
+    <section id="capabilities">
+        <div class="container">
+            <div class="sec-head">
+                <span class="sec-eyebrow">Capabilities</span>
+                <h2 class="sec-title">See it in action</h2>
+                <p class="sec-desc">Drag the slider to compare. Hover any card to reveal the prediction (tap on mobile).</p>
+            </div>
+
+            <!-- Before/After compare slider (clip-path; fed by the gallery below) -->
+            <div class="compare" id="compare1" style="--pos:50%">
+                <!-- BEFORE (input) -->
+                <img class="cmp-img cmp-before" id="cmp-before" src="files/images/compare/c01_in.jpg" alt="Input">
+                <!-- AFTER (DiGSeg prediction), revealed left-of-handle by clip-path -->
+                <img class="cmp-img cmp-after" id="cmp-after" src="files/images/compare/c01_out.png" alt="DiGSeg prediction">
+                <span class="compare-tag in">Input</span>
+                <span class="compare-tag out">DiGSeg</span>
+                <div class="compare-handle" id="compare1-handle">
+                    <div class="compare-knob">⇄</div>
+                </div>
+            </div>
+            <p style="text-align:center;"><span class="hint">Drag the handle — click any result below to load it here</span></p>
+
+            <!-- Tabs -->
+            <div class="tabs" id="cap-tabs">
+                <button class="tab-btn active" data-tab="task1">Natural Scenes</button>
+                <button class="tab-btn" data-tab="task2">Autonomous Driving</button>
+                <button class="tab-btn" data-tab="task3">Remote Sensing</button>
+                <button class="tab-btn" data-tab="task4">Medical</button>
+                <button class="tab-btn" data-tab="task5">Agriculture</button>
+            </div>
+
+            <!-- TASK 1 panel — Natural Scenes -->
+            <div class="tab-panel active" id="panel-task1">
+                <div class="reveal-grid">
+                    <div class="reveal-card">
+                        <img src="files/images/task1/ex1_in.jpg" alt="Input">
+                        <div class="prediction"><img src="files/images/task1/ex1_out.png" alt="DiGSeg prediction"></div>
+                        <span class="reveal-label input-label">Input</span>
+                        <span class="reveal-label pred-label">DiGSeg</span>
+                    </div>
+                    <div class="reveal-card">
+                        <img src="files/images/task1/ex2_in.jpg" alt="Input">
+                        <div class="prediction"><img src="files/images/task1/ex2_out.png" alt="DiGSeg prediction"></div>
+                        <span class="reveal-label input-label">Input</span>
+                        <span class="reveal-label pred-label">DiGSeg</span>
+                    </div>
+                    <div class="reveal-card">
+                        <img src="files/images/task1/ex3_in.jpg" alt="Input">
+                        <div class="prediction"><img src="files/images/task1/ex3_out.png" alt="DiGSeg prediction"></div>
+                        <span class="reveal-label input-label">Input</span>
+                        <span class="reveal-label pred-label">DiGSeg</span>
+                    </div>
+                    <div class="reveal-card">
+                        <img src="files/images/task1/ex4_in.jpg" alt="Input">
+                        <div class="prediction"><img src="files/images/task1/ex4_out.png" alt="DiGSeg prediction"></div>
+                        <span class="reveal-label input-label">Input</span>
+                        <span class="reveal-label pred-label">DiGSeg</span>
+                    </div>
+                    <div class="reveal-card">
+                        <img src="files/images/task1/ex5_in.jpg" alt="Input">
+                        <div class="prediction"><img src="files/images/task1/ex5_out.png" alt="DiGSeg prediction"></div>
+                        <span class="reveal-label input-label">Input</span>
+                        <span class="reveal-label pred-label">DiGSeg</span>
+                    </div>
+                    <div class="reveal-card">
+                        <img src="files/images/task1/ex6_in.jpg" alt="Input">
+                        <div class="prediction"><img src="files/images/task1/ex6_out.png" alt="DiGSeg prediction"></div>
+                        <span class="reveal-label input-label">Input</span>
+                        <span class="reveal-label pred-label">DiGSeg</span>
+                    </div>
+                    <div class="reveal-card">
+                        <img src="files/images/task1/ex7_in.jpg" alt="Input">
+                        <div class="prediction"><img src="files/images/task1/ex7_out.png" alt="DiGSeg prediction"></div>
+                        <span class="reveal-label input-label">Input</span>
+                        <span class="reveal-label pred-label">DiGSeg</span>
+                    </div>
+                    <div class="reveal-card">
+                        <img src="files/images/task1/ex8_in.jpg" alt="Input">
+                        <div class="prediction"><img src="files/images/task1/ex8_out.png" alt="DiGSeg prediction"></div>
+                        <span class="reveal-label input-label">Input</span>
+                        <span class="reveal-label pred-label">DiGSeg</span>
+                    </div>
+                    <div class="reveal-card">
+                        <img src="files/images/task1/ex9_in.jpg" alt="Input">
+                        <div class="prediction"><img src="files/images/task1/ex9_out.png" alt="DiGSeg prediction"></div>
+                        <span class="reveal-label input-label">Input</span>
+                        <span class="reveal-label pred-label">DiGSeg</span>
+                    </div>
+                    <div class="reveal-card">
+                        <img src="files/images/task1/ex10_in.jpg" alt="Input">
+                        <div class="prediction"><img src="files/images/task1/ex10_out.png" alt="DiGSeg prediction"></div>
+                        <span class="reveal-label input-label">Input</span>
+                        <span class="reveal-label pred-label">DiGSeg</span>
+                    </div>
+                    <div class="reveal-card">
+                        <img src="files/images/task1/ex11_in.jpg" alt="Input">
+                        <div class="prediction"><img src="files/images/task1/ex11_out.png" alt="DiGSeg prediction"></div>
+                        <span class="reveal-label input-label">Input</span>
+                        <span class="reveal-label pred-label">DiGSeg</span>
+                    </div>
+                    <div class="reveal-card">
+                        <img src="files/images/task1/ex12_in.jpg" alt="Input">
+                        <div class="prediction"><img src="files/images/task1/ex12_out.png" alt="DiGSeg prediction"></div>
+                        <span class="reveal-label input-label">Input</span>
+                        <span class="reveal-label pred-label">DiGSeg</span>
+                    </div>
+                    <div class="reveal-card">
+                        <img src="files/images/task1/ex13_in.jpg" alt="Input">
+                        <div class="prediction"><img src="files/images/task1/ex13_out.png" alt="DiGSeg prediction"></div>
+                        <span class="reveal-label input-label">Input</span>
+                        <span class="reveal-label pred-label">DiGSeg</span>
+                    </div>
+                    <div class="reveal-card">
+                        <img src="files/images/task1/ex14_in.jpg" alt="Input">
+                        <div class="prediction"><img src="files/images/task1/ex14_out.png" alt="DiGSeg prediction"></div>
+                        <span class="reveal-label input-label">Input</span>
+                        <span class="reveal-label pred-label">DiGSeg</span>
+                    </div>
+                    <div class="reveal-card">
+                        <img src="files/images/task1/ex15_in.jpg" alt="Input">
+                        <div class="prediction"><img src="files/images/task1/ex15_out.png" alt="DiGSeg prediction"></div>
+                        <span class="reveal-label input-label">Input</span>
+                        <span class="reveal-label pred-label">DiGSeg</span>
+                    </div>
+                    <div class="reveal-card">
+                        <img src="files/images/task1/ex16_in.jpg" alt="Input">
+                        <div class="prediction"><img src="files/images/task1/ex16_out.png" alt="DiGSeg prediction"></div>
+                        <span class="reveal-label input-label">Input</span>
+                        <span class="reveal-label pred-label">DiGSeg</span>
+                    </div>
+                    <div class="reveal-card">
+                        <img src="files/images/task1/ex17_in.jpg" alt="Input">
+                        <div class="prediction"><img src="files/images/task1/ex17_out.png" alt="DiGSeg prediction"></div>
+                        <span class="reveal-label input-label">Input</span>
+                        <span class="reveal-label pred-label">DiGSeg</span>
+                    </div>
+                    <div class="reveal-card">
+                        <img src="files/images/task1/ex18_in.jpg" alt="Input">
+                        <div class="prediction"><img src="files/images/task1/ex18_out.png" alt="DiGSeg prediction"></div>
+                        <span class="reveal-label input-label">Input</span>
+                        <span class="reveal-label pred-label">DiGSeg</span>
+                    </div>
+                    <div class="reveal-card">
+                        <img src="files/images/task1/ex19_in.jpg" alt="Input">
+                        <div class="prediction"><img src="files/images/task1/ex19_out.png" alt="DiGSeg prediction"></div>
+                        <span class="reveal-label input-label">Input</span>
+                        <span class="reveal-label pred-label">DiGSeg</span>
+                    </div>
+                    <div class="reveal-cap"><strong>Semantic &amp; open-vocabulary segmentation</strong> on ADE20K-150/847, PASCAL-Context and COCO — the colored masks are direct DiGSeg outputs.</div>
+                </div>
+            </div>
+
+            <!-- TASK 2 panel — Autonomous Driving -->
+            <div class="tab-panel" id="panel-task2">
+                <div class="reveal-grid">
+                    <div class="reveal-card">
+                        <img src="files/images/task2/ex1_in.jpg" alt="Input">
+                        <div class="prediction"><img src="files/images/task2/ex1_out.png" alt="DiGSeg prediction"></div>
+                        <span class="reveal-label input-label">Input</span>
+                        <span class="reveal-label pred-label">DiGSeg</span>
+                    </div>
+                    <div class="reveal-card">
+                        <img src="files/images/task2/ex2_in.jpg" alt="Input">
+                        <div class="prediction"><img src="files/images/task2/ex2_out.png" alt="DiGSeg prediction"></div>
+                        <span class="reveal-label input-label">Input</span>
+                        <span class="reveal-label pred-label">DiGSeg</span>
+                    </div>
+                    <div class="reveal-card">
+                        <img src="files/images/task2/ex3_in.jpg" alt="Input">
+                        <div class="prediction"><img src="files/images/task2/ex3_out.png" alt="DiGSeg prediction"></div>
+                        <span class="reveal-label input-label">Input</span>
+                        <span class="reveal-label pred-label">DiGSeg</span>
+                    </div>
+                    <div class="reveal-card">
+                        <img src="files/images/task2/ex4_in.jpg" alt="Input">
+                        <div class="prediction"><img src="files/images/task2/ex4_out.png" alt="DiGSeg prediction"></div>
+                        <span class="reveal-label input-label">Input</span>
+                        <span class="reveal-label pred-label">DiGSeg</span>
+                    </div>
+                    <div class="reveal-card">
+                        <img src="files/images/task2/ex5_in.jpg" alt="Input">
+                        <div class="prediction"><img src="files/images/task2/ex5_out.png" alt="DiGSeg prediction"></div>
+                        <span class="reveal-label input-label">Input</span>
+                        <span class="reveal-label pred-label">DiGSeg</span>
+                    </div>
+                    <div class="reveal-card">
+                        <img src="files/images/task2/ex6_in.jpg" alt="Input">
+                        <div class="prediction"><img src="files/images/task2/ex6_out.png" alt="DiGSeg prediction"></div>
+                        <span class="reveal-label input-label">Input</span>
+                        <span class="reveal-label pred-label">DiGSeg</span>
+                    </div>
+                    <div class="reveal-card">
+                        <img src="files/images/task2/ex7_in.jpg" alt="Input">
+                        <div class="prediction"><img src="files/images/task2/ex7_out.png" alt="DiGSeg prediction"></div>
+                        <span class="reveal-label input-label">Input</span>
+                        <span class="reveal-label pred-label">DiGSeg</span>
+                    </div>
+                    <div class="reveal-card">
+                        <img src="files/images/task2/ex8_in.jpg" alt="Input">
+                        <div class="prediction"><img src="files/images/task2/ex8_out.png" alt="DiGSeg prediction"></div>
+                        <span class="reveal-label input-label">Input</span>
+                        <span class="reveal-label pred-label">DiGSeg</span>
+                    </div>
+                    <div class="reveal-card">
+                        <img src="files/images/task2/ex9_in.jpg" alt="Input">
+                        <div class="prediction"><img src="files/images/task2/ex9_out.png" alt="DiGSeg prediction"></div>
+                        <span class="reveal-label input-label">Input</span>
+                        <span class="reveal-label pred-label">DiGSeg</span>
+                    </div>
+                    <div class="reveal-card">
+                        <img src="files/images/task2/ex10_in.jpg" alt="Input">
+                        <div class="prediction"><img src="files/images/task2/ex10_out.png" alt="DiGSeg prediction"></div>
+                        <span class="reveal-label input-label">Input</span>
+                        <span class="reveal-label pred-label">DiGSeg</span>
+                    </div>
+                    <div class="reveal-card">
+                        <img src="files/images/task2/ex11_in.jpg" alt="Input">
+                        <div class="prediction"><img src="files/images/task2/ex11_out.png" alt="DiGSeg prediction"></div>
+                        <span class="reveal-label input-label">Input</span>
+                        <span class="reveal-label pred-label">DiGSeg</span>
+                    </div>
+                    <div class="reveal-card">
+                        <img src="files/images/task2/ex12_in.jpg" alt="Input">
+                        <div class="prediction"><img src="files/images/task2/ex12_out.png" alt="DiGSeg prediction"></div>
+                        <span class="reveal-label input-label">Input</span>
+                        <span class="reveal-label pred-label">DiGSeg</span>
+                    </div>
+                    <div class="reveal-card">
+                        <img src="files/images/task2/ex13_in.jpg" alt="Input">
+                        <div class="prediction"><img src="files/images/task2/ex13_out.png" alt="DiGSeg prediction"></div>
+                        <span class="reveal-label input-label">Input</span>
+                        <span class="reveal-label pred-label">DiGSeg</span>
+                    </div>
+                    <div class="reveal-card">
+                        <img src="files/images/task2/ex14_in.jpg" alt="Input">
+                        <div class="prediction"><img src="files/images/task2/ex14_out.png" alt="DiGSeg prediction"></div>
+                        <span class="reveal-label input-label">Input</span>
+                        <span class="reveal-label pred-label">DiGSeg</span>
+                    </div>
+                    <div class="reveal-card">
+                        <img src="files/images/task2/ex15_in.jpg" alt="Input">
+                        <div class="prediction"><img src="files/images/task2/ex15_out.png" alt="DiGSeg prediction"></div>
+                        <span class="reveal-label input-label">Input</span>
+                        <span class="reveal-label pred-label">DiGSeg</span>
+                    </div>
+                    <div class="reveal-card">
+                        <img src="files/images/task2/ex16_in.jpg" alt="Input">
+                        <div class="prediction"><img src="files/images/task2/ex16_out.png" alt="DiGSeg prediction"></div>
+                        <span class="reveal-label input-label">Input</span>
+                        <span class="reveal-label pred-label">DiGSeg</span>
+                    </div>
+                    <div class="reveal-cap"><strong>Cross-domain transfer to BDD100K &amp; Cityscapes</strong> driving scenes — dense urban street semantics with no driving-specific architecture changes.</div>
+                </div>
+            </div>
+
+            <!-- TASK 3 panel — Remote Sensing -->
+            <div class="tab-panel" id="panel-task3">
+                <div class="reveal-grid">
+                    <div class="reveal-card">
+                        <img src="files/images/task3/ex1_in.jpg" alt="Input">
+                        <div class="prediction"><img src="files/images/task3/ex1_out.png" alt="DiGSeg prediction"></div>
+                        <span class="reveal-label input-label">Input</span>
+                        <span class="reveal-label pred-label">DiGSeg</span>
+                    </div>
+                    <div class="reveal-card">
+                        <img src="files/images/task3/ex2_in.jpg" alt="Input">
+                        <div class="prediction"><img src="files/images/task3/ex2_out.png" alt="DiGSeg prediction"></div>
+                        <span class="reveal-label input-label">Input</span>
+                        <span class="reveal-label pred-label">DiGSeg</span>
+                    </div>
+                    <div class="reveal-card">
+                        <img src="files/images/task3/ex3_in.jpg" alt="Input">
+                        <div class="prediction"><img src="files/images/task3/ex3_out.png" alt="DiGSeg prediction"></div>
+                        <span class="reveal-label input-label">Input</span>
+                        <span class="reveal-label pred-label">DiGSeg</span>
+                    </div>
+                    <div class="reveal-card">
+                        <img src="files/images/task3/ex4_in.jpg" alt="Input">
+                        <div class="prediction"><img src="files/images/task3/ex4_out.png" alt="DiGSeg prediction"></div>
+                        <span class="reveal-label input-label">Input</span>
+                        <span class="reveal-label pred-label">DiGSeg</span>
+                    </div>
+                    <div class="reveal-card">
+                        <img src="files/images/task3/ex5_in.jpg" alt="Input">
+                        <div class="prediction"><img src="files/images/task3/ex5_out.png" alt="DiGSeg prediction"></div>
+                        <span class="reveal-label input-label">Input</span>
+                        <span class="reveal-label pred-label">DiGSeg</span>
+                    </div>
+                    <div class="reveal-card">
+                        <img src="files/images/task3/ex6_in.jpg" alt="Input">
+                        <div class="prediction"><img src="files/images/task3/ex6_out.png" alt="DiGSeg prediction"></div>
+                        <span class="reveal-label input-label">Input</span>
+                        <span class="reveal-label pred-label">DiGSeg</span>
+                    </div>
+                    <div class="reveal-card">
+                        <img src="files/images/task3/ex7_in.jpg" alt="Input">
+                        <div class="prediction"><img src="files/images/task3/ex7_out.png" alt="DiGSeg prediction"></div>
+                        <span class="reveal-label input-label">Input</span>
+                        <span class="reveal-label pred-label">DiGSeg</span>
+                    </div>
+                    <div class="reveal-card">
+                        <img src="files/images/task3/ex8_in.jpg" alt="Input">
+                        <div class="prediction"><img src="files/images/task3/ex8_out.png" alt="DiGSeg prediction"></div>
+                        <span class="reveal-label input-label">Input</span>
+                        <span class="reveal-label pred-label">DiGSeg</span>
+                    </div>
+                    <div class="reveal-card">
+                        <img src="files/images/task3/ex9_in.jpg" alt="Input">
+                        <div class="prediction"><img src="files/images/task3/ex9_out.png" alt="DiGSeg prediction"></div>
+                        <span class="reveal-label input-label">Input</span>
+                        <span class="reveal-label pred-label">DiGSeg</span>
+                    </div>
+                    <div class="reveal-card">
+                        <img src="files/images/task3/ex10_in.jpg" alt="Input">
+                        <div class="prediction"><img src="files/images/task3/ex10_out.png" alt="DiGSeg prediction"></div>
+                        <span class="reveal-label input-label">Input</span>
+                        <span class="reveal-label pred-label">DiGSeg</span>
+                    </div>
+                    <div class="reveal-card">
+                        <img src="files/images/task3/ex11_in.jpg" alt="Input">
+                        <div class="prediction"><img src="files/images/task3/ex11_out.png" alt="DiGSeg prediction"></div>
+                        <span class="reveal-label input-label">Input</span>
+                        <span class="reveal-label pred-label">DiGSeg</span>
+                    </div>
+                    <div class="reveal-card">
+                        <img src="files/images/task3/ex12_in.jpg" alt="Input">
+                        <div class="prediction"><img src="files/images/task3/ex12_out.png" alt="DiGSeg prediction"></div>
+                        <span class="reveal-label input-label">Input</span>
+                        <span class="reveal-label pred-label">DiGSeg</span>
+                    </div>
+                    <div class="reveal-cap"><strong>Road &amp; structure extraction on DeepGlobe</strong> aerial / satellite imagery — a domain far from the diffusion backbone's training data.</div>
+                </div>
+            </div>
+
+            <!-- TASK 4 panel — Medical -->
+            <div class="tab-panel" id="panel-task4">
+                <div class="reveal-grid">
+                    <div class="reveal-card">
+                        <img src="files/images/task4/ex1_in.jpg" alt="Input">
+                        <div class="prediction"><img src="files/images/task4/ex1_out.png" alt="DiGSeg prediction"></div>
+                        <span class="reveal-label input-label">Input</span>
+                        <span class="reveal-label pred-label">DiGSeg</span>
+                    </div>
+                    <div class="reveal-card">
+                        <img src="files/images/task4/ex2_in.jpg" alt="Input">
+                        <div class="prediction"><img src="files/images/task4/ex2_out.png" alt="DiGSeg prediction"></div>
+                        <span class="reveal-label input-label">Input</span>
+                        <span class="reveal-label pred-label">DiGSeg</span>
+                    </div>
+                    <div class="reveal-card">
+                        <img src="files/images/task4/ex3_in.jpg" alt="Input">
+                        <div class="prediction"><img src="files/images/task4/ex3_out.png" alt="DiGSeg prediction"></div>
+                        <span class="reveal-label input-label">Input</span>
+                        <span class="reveal-label pred-label">DiGSeg</span>
+                    </div>
+                    <div class="reveal-card">
+                        <img src="files/images/task4/ex4_in.jpg" alt="Input">
+                        <div class="prediction"><img src="files/images/task4/ex4_out.png" alt="DiGSeg prediction"></div>
+                        <span class="reveal-label input-label">Input</span>
+                        <span class="reveal-label pred-label">DiGSeg</span>
+                    </div>
+                    <div class="reveal-card">
+                        <img src="files/images/task4/ex5_in.jpg" alt="Input">
+                        <div class="prediction"><img src="files/images/task4/ex5_out.png" alt="DiGSeg prediction"></div>
+                        <span class="reveal-label input-label">Input</span>
+                        <span class="reveal-label pred-label">DiGSeg</span>
+                    </div>
+                    <div class="reveal-card">
+                        <img src="files/images/task4/ex6_in.jpg" alt="Input">
+                        <div class="prediction"><img src="files/images/task4/ex6_out.png" alt="DiGSeg prediction"></div>
+                        <span class="reveal-label input-label">Input</span>
+                        <span class="reveal-label pred-label">DiGSeg</span>
+                    </div>
+                    <div class="reveal-card">
+                        <img src="files/images/task4/ex7_in.jpg" alt="Input">
+                        <div class="prediction"><img src="files/images/task4/ex7_out.png" alt="DiGSeg prediction"></div>
+                        <span class="reveal-label input-label">Input</span>
+                        <span class="reveal-label pred-label">DiGSeg</span>
+                    </div>
+                    <div class="reveal-card">
+                        <img src="files/images/task4/ex8_in.jpg" alt="Input">
+                        <div class="prediction"><img src="files/images/task4/ex8_out.png" alt="DiGSeg prediction"></div>
+                        <span class="reveal-label input-label">Input</span>
+                        <span class="reveal-label pred-label">DiGSeg</span>
+                    </div>
+                    <div class="reveal-card">
+                        <img src="files/images/task4/ex9_in.jpg" alt="Input">
+                        <div class="prediction"><img src="files/images/task4/ex9_out.png" alt="DiGSeg prediction"></div>
+                        <span class="reveal-label input-label">Input</span>
+                        <span class="reveal-label pred-label">DiGSeg</span>
+                    </div>
+                    <div class="reveal-cap"><strong>Medical image segmentation on REFUGE2 and MoNuSeg</strong> — optic disc / cup and nuclei delineation across retinal fundus and histopathology imagery.</div>
+                </div>
+            </div>
+
+            <!-- TASK 5 panel — Agriculture -->
+            <div class="tab-panel" id="panel-task5">
+                <div class="reveal-grid">
+                    <div class="reveal-card">
+                        <img src="files/images/task5/ex1_in.jpg" alt="Input">
+                        <div class="prediction"><img src="files/images/task5/ex1_out.png" alt="DiGSeg prediction"></div>
+                        <span class="reveal-label input-label">Input</span>
+                        <span class="reveal-label pred-label">DiGSeg</span>
+                    </div>
+                    <div class="reveal-card">
+                        <img src="files/images/task5/ex2_in.jpg" alt="Input">
+                        <div class="prediction"><img src="files/images/task5/ex2_out.png" alt="DiGSeg prediction"></div>
+                        <span class="reveal-label input-label">Input</span>
+                        <span class="reveal-label pred-label">DiGSeg</span>
+                    </div>
+                    <div class="reveal-card">
+                        <img src="files/images/task5/ex3_in.jpg" alt="Input">
+                        <div class="prediction"><img src="files/images/task5/ex3_out.png" alt="DiGSeg prediction"></div>
+                        <span class="reveal-label input-label">Input</span>
+                        <span class="reveal-label pred-label">DiGSeg</span>
+                    </div>
+                    <div class="reveal-card">
+                        <img src="files/images/task5/ex4_in.jpg" alt="Input">
+                        <div class="prediction"><img src="files/images/task5/ex4_out.png" alt="DiGSeg prediction"></div>
+                        <span class="reveal-label input-label">Input</span>
+                        <span class="reveal-label pred-label">DiGSeg</span>
+                    </div>
+                    <div class="reveal-cap"><strong>Crop &amp; plant phenotyping on PhenoBench</strong> — fine-grained agricultural segmentation under heavy occlusion.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================== -->
+    <!-- ===== GALLERY (extra images, masonry columns) ===== -->
+    <!-- ============================================================== -->
+    <section id="gallery" style="background: var(--card); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);">
+        <div class="container">
+            <div class="sec-head">
+                <span class="sec-eyebrow">Gallery</span>
+                <h2 class="sec-title">More qualitative results</h2>
+                <p class="sec-desc"><strong>Click any result</strong> to load it into the drag-to-compare slider at the top. Each panel shows <strong>input</strong> (left) and <strong>DiGSeg prediction</strong> (right).</p>
+            </div>
+            <div class="gallery fade-in">
+                <img class="cmp-pick" src="files/images/gallery/g01.jpg" data-in="files/images/compare/c01_in.jpg" data-out="files/images/compare/c01_out.png" alt="ADE20K-150 indoor scene — input vs DiGSeg">
+                <img class="cmp-pick" src="files/images/gallery/g04.jpg" data-in="files/images/compare/c04_in.jpg" data-out="files/images/compare/c04_out.png" alt="BDD100K driving — input vs DiGSeg">
+                <img class="cmp-pick" src="files/images/gallery/g07.jpg" data-in="files/images/compare/c07_in.jpg" data-out="files/images/compare/c07_out.png" alt="DeepGlobe road extraction — input vs DiGSeg">
+                <img class="cmp-pick" src="files/images/gallery/g10.jpg" data-in="files/images/compare/c10_in.jpg" data-out="files/images/compare/c10_out.png" alt="REFUGE2 optic disc — input vs DiGSeg">
+                <img class="cmp-pick" src="files/images/gallery/g13.jpg" data-in="files/images/compare/c13_in.jpg" data-out="files/images/compare/c13_out.png" alt="PhenoBench crop & weed — input vs DiGSeg">
+                <img class="cmp-pick" src="files/images/gallery/g02.jpg" data-in="files/images/compare/c02_in.jpg" data-out="files/images/compare/c02_out.png" alt="ADE20K-847 open-vocabulary — input vs DiGSeg">
+                <img class="cmp-pick" src="files/images/gallery/g05.jpg" data-in="files/images/compare/c05_in.jpg" data-out="files/images/compare/c05_out.png" alt="BDD100K street scene — input vs DiGSeg">
+                <img class="cmp-pick" src="files/images/gallery/g08.jpg" data-in="files/images/compare/c08_in.jpg" data-out="files/images/compare/c08_out.png" alt="DeepGlobe aerial imagery — input vs DiGSeg">
+                <img class="cmp-pick" src="files/images/gallery/g11.jpg" data-in="files/images/compare/c11_in.jpg" data-out="files/images/compare/c11_out.png" alt="REFUGE2 retinal fundus — input vs DiGSeg">
+                <img class="cmp-pick" src="files/images/gallery/g14.jpg" data-in="files/images/compare/c14_in.jpg" data-out="files/images/compare/c14_out.png" alt="PhenoBench plant phenotyping — input vs DiGSeg">
+                <img class="cmp-pick" src="files/images/gallery/g03.jpg" data-in="files/images/compare/c03_in.jpg" data-out="files/images/compare/c03_out.png" alt="PASCAL-Context semantic — input vs DiGSeg">
+                <img class="cmp-pick" src="files/images/gallery/g06.jpg" data-in="files/images/compare/c06_in.jpg" data-out="files/images/compare/c06_out.png" alt="BDD100K urban road — input vs DiGSeg">
+                <img class="cmp-pick" src="files/images/gallery/g09.jpg" data-in="files/images/compare/c09_in.jpg" data-out="files/images/compare/c09_out.png" alt="DeepGlobe remote sensing — input vs DiGSeg">
+                <img class="cmp-pick" src="files/images/gallery/g12.jpg" data-in="files/images/compare/c12_in.jpg" data-out="files/images/compare/c12_out.png" alt="REFUGE2 glaucoma screening — input vs DiGSeg">
+                <img class="cmp-pick" src="files/images/gallery/g15.jpg" data-in="files/images/compare/c15_in.jpg" data-out="files/images/compare/c15_out.png" alt="PhenoBench field crops — input vs DiGSeg">
+                <img class="cmp-pick" src="files/images/gallery/g16.jpg" data-in="files/images/task1/ex4_in.jpg" data-out="files/images/task1/ex4_out.png" alt="COCO — Cat — input vs DiGSeg">
+                <img class="cmp-pick" src="files/images/gallery/g17.jpg" data-in="files/images/task1/ex5_in.jpg" data-out="files/images/task1/ex5_out.png" alt="COCO — Dog — input vs DiGSeg">
+                <img class="cmp-pick" src="files/images/gallery/g18.jpg" data-in="files/images/task1/ex6_in.jpg" data-out="files/images/task1/ex6_out.png" alt="COCO — Giraffe — input vs DiGSeg">
+                <img class="cmp-pick" src="files/images/gallery/g19.jpg" data-in="files/images/task1/ex7_in.jpg" data-out="files/images/task1/ex7_out.png" alt="COCO — Dog — input vs DiGSeg">
+                <img class="cmp-pick" src="files/images/gallery/g20.jpg" data-in="files/images/task1/ex8_in.jpg" data-out="files/images/task1/ex8_out.png" alt="COCO — Person — input vs DiGSeg">
+                <img class="cmp-pick" src="files/images/gallery/g21.jpg" data-in="files/images/task1/ex9_in.jpg" data-out="files/images/task1/ex9_out.png" alt="COCO — Carousel — input vs DiGSeg">
+                <img class="cmp-pick" src="files/images/gallery/g22.jpg" data-in="files/images/task1/ex10_in.jpg" data-out="files/images/task1/ex10_out.png" alt="COCO — Cattle — input vs DiGSeg">
+                <img class="cmp-pick" src="files/images/gallery/g23.jpg" data-in="files/images/task1/ex11_in.jpg" data-out="files/images/task1/ex11_out.png" alt="COCO — Bear — input vs DiGSeg">
+                <img class="cmp-pick" src="files/images/gallery/g24.jpg" data-in="files/images/task1/ex12_in.jpg" data-out="files/images/task1/ex12_out.png" alt="COCO — Zebra — input vs DiGSeg">
+                <img class="cmp-pick" src="files/images/gallery/g25.jpg" data-in="files/images/task1/ex13_in.jpg" data-out="files/images/task1/ex13_out.png" alt="COCO — Food — input vs DiGSeg">
+                <img class="cmp-pick" src="files/images/gallery/g26.jpg" data-in="files/images/task1/ex14_in.jpg" data-out="files/images/task1/ex14_out.png" alt="COCO — Train — input vs DiGSeg">
+                <img class="cmp-pick" src="files/images/gallery/g27.jpg" data-in="files/images/task1/ex15_in.jpg" data-out="files/images/task1/ex15_out.png" alt="COCO — Motorcycle — input vs DiGSeg">
+                <img class="cmp-pick" src="files/images/gallery/g28.jpg" data-in="files/images/task1/ex16_in.jpg" data-out="files/images/task1/ex16_out.png" alt="COCO — Horse — input vs DiGSeg">
+                <img class="cmp-pick" src="files/images/gallery/g29.jpg" data-in="files/images/task1/ex17_in.jpg" data-out="files/images/task1/ex17_out.png" alt="ADE20K — Harbor — input vs DiGSeg">
+                <img class="cmp-pick" src="files/images/gallery/g30.jpg" data-in="files/images/task1/ex18_in.jpg" data-out="files/images/task1/ex18_out.png" alt="ADE20K — Pavilion — input vs DiGSeg">
+                <img class="cmp-pick" src="files/images/gallery/g31.jpg" data-in="files/images/task1/ex19_in.jpg" data-out="files/images/task1/ex19_out.png" alt="ADE20K — Coast — input vs DiGSeg">
+                <img class="cmp-pick" src="files/images/gallery/g32.jpg" data-in="files/images/task2/ex5_in.jpg" data-out="files/images/task2/ex5_out.png" alt="BDD100K — Driving — input vs DiGSeg">
+                <img class="cmp-pick" src="files/images/gallery/g33.jpg" data-in="files/images/task2/ex6_in.jpg" data-out="files/images/task2/ex6_out.png" alt="BDD100K — Driving — input vs DiGSeg">
+                <img class="cmp-pick" src="files/images/gallery/g34.jpg" data-in="files/images/task2/ex7_in.jpg" data-out="files/images/task2/ex7_out.png" alt="BDD100K — Driving — input vs DiGSeg">
+                <img class="cmp-pick" src="files/images/gallery/g35.jpg" data-in="files/images/task2/ex8_in.jpg" data-out="files/images/task2/ex8_out.png" alt="BDD100K — Driving — input vs DiGSeg">
+                <img class="cmp-pick" src="files/images/gallery/g36.jpg" data-in="files/images/task2/ex9_in.jpg" data-out="files/images/task2/ex9_out.png" alt="BDD100K — Driving — input vs DiGSeg">
+                <img class="cmp-pick" src="files/images/gallery/g37.jpg" data-in="files/images/task2/ex10_in.jpg" data-out="files/images/task2/ex10_out.png" alt="Cityscapes — Street — input vs DiGSeg">
+                <img class="cmp-pick" src="files/images/gallery/g38.jpg" data-in="files/images/task2/ex11_in.jpg" data-out="files/images/task2/ex11_out.png" alt="Cityscapes — Street — input vs DiGSeg">
+                <img class="cmp-pick" src="files/images/gallery/g39.jpg" data-in="files/images/task2/ex12_in.jpg" data-out="files/images/task2/ex12_out.png" alt="Cityscapes — Street — input vs DiGSeg">
+                <img class="cmp-pick" src="files/images/gallery/g40.jpg" data-in="files/images/task2/ex13_in.jpg" data-out="files/images/task2/ex13_out.png" alt="Cityscapes — Street — input vs DiGSeg">
+                <img class="cmp-pick" src="files/images/gallery/g41.jpg" data-in="files/images/task2/ex14_in.jpg" data-out="files/images/task2/ex14_out.png" alt="Cityscapes — Street — input vs DiGSeg">
+                <img class="cmp-pick" src="files/images/gallery/g42.jpg" data-in="files/images/task2/ex15_in.jpg" data-out="files/images/task2/ex15_out.png" alt="Cityscapes — Street — input vs DiGSeg">
+                <img class="cmp-pick" src="files/images/gallery/g43.jpg" data-in="files/images/task2/ex16_in.jpg" data-out="files/images/task2/ex16_out.png" alt="Cityscapes — Street — input vs DiGSeg">
+                <img class="cmp-pick" src="files/images/gallery/g44.jpg" data-in="files/images/task3/ex5_in.jpg" data-out="files/images/task3/ex5_out.png" alt="DeepGlobe — Aerial — input vs DiGSeg">
+                <img class="cmp-pick" src="files/images/gallery/g45.jpg" data-in="files/images/task3/ex6_in.jpg" data-out="files/images/task3/ex6_out.png" alt="DeepGlobe — Aerial — input vs DiGSeg">
+                <img class="cmp-pick" src="files/images/gallery/g46.jpg" data-in="files/images/task3/ex7_in.jpg" data-out="files/images/task3/ex7_out.png" alt="DeepGlobe — Aerial — input vs DiGSeg">
+                <img class="cmp-pick" src="files/images/gallery/g47.jpg" data-in="files/images/task3/ex8_in.jpg" data-out="files/images/task3/ex8_out.png" alt="DeepGlobe — Aerial — input vs DiGSeg">
+                <img class="cmp-pick" src="files/images/gallery/g48.jpg" data-in="files/images/task3/ex9_in.jpg" data-out="files/images/task3/ex9_out.png" alt="DeepGlobe — Aerial — input vs DiGSeg">
+                <img class="cmp-pick" src="files/images/gallery/g49.jpg" data-in="files/images/task3/ex10_in.jpg" data-out="files/images/task3/ex10_out.png" alt="DeepGlobe — Aerial — input vs DiGSeg">
+                <img class="cmp-pick" src="files/images/gallery/g50.jpg" data-in="files/images/task3/ex11_in.jpg" data-out="files/images/task3/ex11_out.png" alt="DeepGlobe — Aerial — input vs DiGSeg">
+                <img class="cmp-pick" src="files/images/gallery/g51.jpg" data-in="files/images/task3/ex12_in.jpg" data-out="files/images/task3/ex12_out.png" alt="DeepGlobe — Aerial — input vs DiGSeg">
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================== -->
+    <!-- ===== RESULTS (horizontal bars) ===== -->
+    <!-- data-width = bar fill width %  (normalize so best ~= 100%)     -->
+    <!-- fill classes: (default) gray, .second darker, .ours gradient,  -->
+    <!--   .faded hatched (non-comparable). Add class "ours" on .hbar   -->
+    <!--   row to highlight the name + value too.                       -->
+    <!-- ============================================================== -->
+    <section id="results">
+        <div class="container">
+            <div class="sec-head">
+                <span class="sec-eyebrow">Results</span>
+                <h2 class="sec-title">Benchmarks</h2>
+                <p class="sec-desc">A single diffusion backbone sets a new state of the art across open-vocabulary, standard semantic, cross-domain, and medical segmentation. Bars highlight the headline wins; full per-method tables follow. Higher is better unless noted.</p>
+            </div>
+            <h3 class="subhead">Headline comparisons</h3>
+            <div class="chart-grid">
+                <div class="chart-card fade-in"><div class="chart-top"><span class="chart-title">Open-vocab — ADE20K-150</span><span class="chart-metric">mIoU ↑</span></div><div class="hbar"><span class="hbar-name">CAT-Seg</span><div class="hbar-track"><div class="hbar-fill" data-width="62%"></div></div><span class="hbar-val">31.5</span></div><div class="hbar"><span class="hbar-name">Mask-Adapter</span><div class="hbar-track"><div class="hbar-fill" data-width="84%"></div></div><span class="hbar-val">38.2</span></div><div class="hbar"><span class="hbar-name">HyperCLIP</span><div class="hbar-track"><div class="hbar-fill" data-width="84%"></div></div><span class="hbar-val">38.2</span></div><div class="hbar"><span class="hbar-name">ESC-Net</span><div class="hbar-track"><div class="hbar-fill second" data-width="95%"></div></div><span class="hbar-val">41.8</span></div><div class="hbar ours"><span class="hbar-name">DiGSeg (Ours)</span><div class="hbar-track"><div class="hbar-fill ours" data-width="100%"></div></div><span class="hbar-val">43.2</span></div><div class="chart-note">CLIP ViT-L/14 · +1.4 over best prior</div></div>
+<div class="chart-card fade-in"><div class="chart-top"><span class="chart-title">Open-vocab — PASCAL-Context-59</span><span class="chart-metric">mIoU ↑</span></div><div class="hbar"><span class="hbar-name">CAT-Seg</span><div class="hbar-track"><div class="hbar-fill" data-width="62%"></div></div><span class="hbar-val">62.0</span></div><div class="hbar"><span class="hbar-name">DPSeg</span><div class="hbar-track"><div class="hbar-fill" data-width="64%"></div></div><span class="hbar-val">62.3</span></div><div class="hbar"><span class="hbar-name">HyperCLIP</span><div class="hbar-track"><div class="hbar-fill" data-width="75%"></div></div><span class="hbar-val">64.2</span></div><div class="hbar"><span class="hbar-name">ESC-Net</span><div class="hbar-track"><div class="hbar-fill second" data-width="83%"></div></div><span class="hbar-val">65.6</span></div><div class="hbar ours"><span class="hbar-name">DiGSeg (Ours)</span><div class="hbar-track"><div class="hbar-fill ours" data-width="100%"></div></div><span class="hbar-val">68.4</span></div><div class="chart-note">CLIP ViT-L/14 · +2.8 over best prior</div></div>
+<div class="chart-card fade-in"><div class="chart-top"><span class="chart-title">Semantic — COCO-Stuff</span><span class="chart-metric">mIoU ↑</span></div><div class="hbar"><span class="hbar-name">SegFormer-B5</span><div class="hbar-track"><div class="hbar-fill" data-width="62%"></div></div><span class="hbar-val">46.7</span></div><div class="hbar"><span class="hbar-name">VWFormer-B5</span><div class="hbar-track"><div class="hbar-fill" data-width="74%"></div></div><span class="hbar-val">48.0</span></div><div class="hbar"><span class="hbar-name">SegMAN</span><div class="hbar-track"><div class="hbar-fill" data-width="76%"></div></div><span class="hbar-val">48.2</span></div><div class="hbar"><span class="hbar-name">EoMT</span><div class="hbar-track"><div class="hbar-fill second" data-width="81%"></div></div><span class="hbar-val">48.7</span></div><div class="hbar ours"><span class="hbar-name">DiGSeg (Ours)</span><div class="hbar-track"><div class="hbar-fill ours" data-width="100%"></div></div><span class="hbar-val">50.8</span></div><div class="chart-note">512² input · +2.1 over best prior</div></div>
+<div class="chart-card fade-in"><div class="chart-top"><span class="chart-title">Semantic — ADE20K</span><span class="chart-metric">mIoU ↑</span></div><div class="hbar"><span class="hbar-name">VWFormer-B5</span><div class="hbar-track"><div class="hbar-fill" data-width="62%"></div></div><span class="hbar-val">54.7</span></div><div class="hbar"><span class="hbar-name">OneFormer</span><div class="hbar-track"><div class="hbar-fill" data-width="84%"></div></div><span class="hbar-val">57.0</span></div><div class="hbar"><span class="hbar-name">EoMT</span><div class="hbar-track"><div class="hbar-fill" data-width="85%"></div></div><span class="hbar-val">57.1</span></div><div class="hbar"><span class="hbar-name">Mask2Former-Swin-L</span><div class="hbar-track"><div class="hbar-fill second" data-width="87%"></div></div><span class="hbar-val">57.3</span></div><div class="hbar ours"><span class="hbar-name">DiGSeg (Ours)</span><div class="hbar-track"><div class="hbar-fill ours" data-width="100%"></div></div><span class="hbar-val">58.6</span></div><div class="chart-note">512² input · +1.3 over best prior</div></div>
+            </div>
+            <h3 class="subhead">Full benchmark tables</h3>
+            <p class="sec-desc" style="margin-bottom:26px;"><span class="ours-key">DiGSeg (Ours)</span> rows are highlighted; <span class="imp-key">Improvement</span> rows show the gain over the best comparable prior; <span class="spec-key">gray</span> rows are task-specific specialist models shown for reference, not a generalist comparison.</p>
+            <h4 class="tbl-title">Table 1a. Open-vocabulary segmentation benchmarks - CLIP ViT-L/14 block</h4>
+<div class="tbl-wrap"><table class="rtable">
+<thead><tr><th>Method</th><th>VLM</th><th>Backbone</th><th>Training Dataset</th><th>A-847</th><th>PC-459</th><th>A-150</th><th>PC-59</th><th>Cityscapes</th></tr></thead>
+<tbody>
+<tr><td>ODISE</td><td>CLIP ViT-L/14</td><td>Stable Diffusion</td><td>COCO-Panoptic</td><td>11.0</td><td>13.8</td><td>28.7</td><td>55.3</td><td><span class="muted">–</span></td></tr>
+<tr><td>OVSeg</td><td>CLIP ViT-L/14</td><td>Swin-B</td><td>COCO-Stuff</td><td>9.0</td><td>12.4</td><td>29.6</td><td>55.7</td><td><span class="muted">–</span></td></tr>
+<tr><td>SAN</td><td>CLIP ViT-L/14</td><td>Side Adapter</td><td>COCO-Stuff</td><td>12.4</td><td>15.7</td><td>29.9</td><td>51.8</td><td><span class="muted">–</span></td></tr>
+<tr><td>SCAN</td><td>CLIP ViT-L/14</td><td>Swin-B</td><td>COCO-Stuff</td><td>14.0</td><td>16.7</td><td>33.5</td><td>59.3</td><td><span class="muted">–</span></td></tr>
+<tr><td>CAT-Seg</td><td>CLIP ViT-L/14</td><td><span class="muted">–</span></td><td>COCO-Stuff</td><td>16.0</td><td>23.8</td><td>31.5</td><td>62.0</td><td><span class="muted">–</span></td></tr>
+<tr><td>MAFT+</td><td>ConvNeXt-L</td><td><span class="muted">–</span></td><td>COCO-Stuff</td><td>15.1</td><td>21.6</td><td>36.1</td><td>59.4</td><td><span class="muted">–</span></td></tr>
+<tr><td>SED</td><td>CLIP ConvNeXt-L</td><td><span class="muted">–</span></td><td>COCO-Stuff</td><td>13.9</td><td>22.6</td><td>35.2</td><td>60.6</td><td><span class="muted">–</span></td></tr>
+<tr><td>Mask-Adapter</td><td>CLIP ConvNeXt-L</td><td><span class="muted">–</span></td><td>COCO-Stuff</td><td>16.2</td><td>22.7</td><td>38.2</td><td>60.4</td><td>37.9</td></tr>
+<tr><td>Seg4Diff</td><td>CLIP ViT-L/14</td><td>Stable Diffusion</td><td>COCO-Stuff</td><td><span class="muted">–</span></td><td><span class="muted">–</span></td><td>35.2</td><td>51.2</td><td>26.0</td></tr>
+<tr><td>HyperCLIP</td><td>CLIP ViT-L/14</td><td><span class="muted">–</span></td><td>COCO-Stuff</td><td>16.3</td><td>24.1</td><td>38.2</td><td>64.2</td><td><span class="muted">–</span></td></tr>
+<tr><td>OVSNet</td><td>CLIP ViT-L/14</td><td>ResNet-101c</td><td>COCO-Stuff</td><td>16.2</td><td>23.5</td><td>37.1</td><td>62.0</td><td><span class="muted">–</span></td></tr>
+<tr><td>DPSeg</td><td>CLIP ConvNeXt-L</td><td><span class="muted">–</span></td><td>COCO-Stuff</td><td>15.7</td><td>24.1</td><td>37.1</td><td>62.3</td><td><span class="muted">–</span></td></tr>
+<tr><td>SemLA</td><td>CLIP ConvNeXt-L</td><td><span class="muted">–</span></td><td>COCO-Stuff</td><td><span class="muted">–</span></td><td><span class="muted">–</span></td><td>36.9</td><td>62.2</td><td><span class="muted">–</span></td></tr>
+<tr><td>ESC-Net</td><td>CLIP ViT-L/14</td><td><span class="muted">–</span></td><td>COCO-Stuff</td><td>18.1</td><td>27.0</td><td>41.8</td><td>65.6</td><td><span class="muted">–</span></td></tr>
+<tr class="ours"><td>DiGSeg (ours)</td><td>CLIP ViT-L/14</td><td>Stable Diffusion</td><td>COCO-Stuff</td><td>19.9</td><td>29.2</td><td>43.2</td><td>68.4</td><td>38.5</td></tr>
+<tr class="imp"><td>Improvement</td><td><span class="muted">–</span></td><td><span class="muted">–</span></td><td><span class="muted">–</span></td><td>+1.8</td><td>+2.2</td><td>+1.4</td><td>+2.8</td><td>+0.6</td></tr>
+</tbody></table></div>
+
+
+<h4 class="tbl-title">Table 1b. Open-vocabulary segmentation benchmarks - CLIP ViT-B/16 block</h4>
+<div class="tbl-wrap"><table class="rtable">
+<thead><tr><th>Method</th><th>VLM</th><th>Backbone</th><th>Training Dataset</th><th>A-847</th><th>PC-459</th><th>A-150</th><th>PC-59</th><th>Cityscapes</th></tr></thead>
+<tbody>
+<tr><td>OVSeg</td><td>CLIP ViT-B/16</td><td>ResNet-101c</td><td>COCO-Stuff</td><td>7.1</td><td>11.0</td><td>24.8</td><td>53.3</td><td><span class="muted">–</span></td></tr>
+<tr><td>SCAN</td><td>CLIP ViT-B/16</td><td>Swin-B</td><td>COCO-Stuff</td><td>10.8</td><td>13.2</td><td>30.8</td><td>58.4</td><td><span class="muted">–</span></td></tr>
+<tr><td>EBSeg</td><td>CLIP ViT-B/16</td><td>SAM ViT-B</td><td>COCO-Stuff</td><td>11.1</td><td>17.3</td><td>30.0</td><td>56.7</td><td><span class="muted">–</span></td></tr>
+<tr><td>SED</td><td>ConvNeXt-B</td><td><span class="muted">–</span></td><td>COCO-Stuff</td><td>11.4</td><td>18.6</td><td>31.6</td><td>57.3</td><td><span class="muted">–</span></td></tr>
+<tr><td>CAT-Seg</td><td>CLIP ViT-B/16</td><td><span class="muted">–</span></td><td>COCO-Stuff</td><td>12.0</td><td>19.0</td><td>31.8</td><td>57.5</td><td><span class="muted">–</span></td></tr>
+<tr><td>OPMapper</td><td>CLIP ViT-B/16</td><td>Swin-B</td><td>COCO-Stuff</td><td><span class="muted">–</span></td><td><span class="muted">–</span></td><td>31.0</td><td>58.3</td><td><span class="muted">–</span></td></tr>
+<tr><td>ESC-Net</td><td>CLIP ViT-B/16</td><td><span class="muted">–</span></td><td>COCO-Stuff</td><td>13.3</td><td>21.1</td><td>35.6</td><td>59.0</td><td><span class="muted">–</span></td></tr>
+<tr><td>HyperCLIP</td><td>CLIP ViT-B/16</td><td><span class="muted">–</span></td><td>COCO-Stuff</td><td>12.3</td><td>19.2</td><td>32.1</td><td>58.5</td><td><span class="muted">–</span></td></tr>
+<tr><td>Mask-Adapter</td><td>CLIP ConvNeXt-B</td><td><span class="muted">–</span></td><td>COCO-Stuff</td><td>14.2</td><td>17.9</td><td>35.6</td><td>58.4</td><td>35.2</td></tr>
+<tr><td>DPSeg</td><td>CLIP ConvNeXt-B</td><td><span class="muted">–</span></td><td>COCO-Stuff</td><td>12.5</td><td>20.1</td><td>33.3</td><td>58.4</td><td><span class="muted">–</span></td></tr>
+<tr class="ours"><td>DiGSeg (ours)</td><td>CLIP ViT-B/16</td><td>Stable Diffusion</td><td>COCO-Stuff</td><td>17.5</td><td>23.1</td><td>37.2</td><td>62.7</td><td>36.5</td></tr>
+<tr class="imp"><td>Improvement</td><td><span class="muted">–</span></td><td><span class="muted">–</span></td><td><span class="muted">–</span></td><td>+3.3</td><td>+2.0</td><td>+1.6</td><td>+3.7</td><td>+1.3</td></tr>
+</tbody></table></div>
+
+
+<h4 class="tbl-title">Table 2. Semantic segmentation</h4>
+<div class="tbl-wrap"><table class="rtable">
+<thead><tr><th>Method</th><th>COCO input size</th><th>COCO mIoU</th><th>ADE20K input size</th><th>ADE20K mIoU</th></tr></thead>
+<tbody>
+<tr><td>SegFormer-B5</td><td>512^2</td><td>46.7</td><td>640^2</td><td>51.8</td></tr>
+<tr><td>Mask2Former-Swin-L</td><td><span class="muted">–</span></td><td><span class="muted">–</span></td><td>640^2</td><td>57.3</td></tr>
+<tr><td>OneFormer</td><td><span class="muted">–</span></td><td><span class="muted">–</span></td><td>640^2</td><td>57.0</td></tr>
+<tr><td>LDMSeg</td><td><span class="muted">–</span></td><td><span class="muted">–</span></td><td>512^2</td><td>52.2</td></tr>
+<tr><td>PEM</td><td><span class="muted">–</span></td><td><span class="muted">–</span></td><td>512^2</td><td>45.5</td></tr>
+<tr><td>FeedFormer-B2</td><td><span class="muted">–</span></td><td><span class="muted">–</span></td><td>512^2</td><td>48.0</td></tr>
+<tr><td>CGRSeg-L</td><td>512^2</td><td>46.0</td><td>512^2</td><td>48.3</td></tr>
+<tr><td>VWFormer-B5</td><td>512^2</td><td>48.0</td><td>512^2</td><td>54.7</td></tr>
+<tr><td>SegMAN</td><td>512^2</td><td>48.2</td><td>512^2</td><td>53.2</td></tr>
+<tr><td>EoMT</td><td>512^2</td><td>48.7</td><td>512^2</td><td>57.1</td></tr>
+<tr><td>OffSeg-L</td><td>512^2</td><td>46.0</td><td>512^2</td><td>48.5</td></tr>
+<tr><td>MambaVision-B</td><td><span class="muted">–</span></td><td><span class="muted">–</span></td><td>512^2</td><td>49.1</td></tr>
+<tr class="ours"><td>DiGSeg (ours)</td><td>512^2</td><td>50.8</td><td>512^2</td><td>58.6</td></tr>
+<tr class="imp"><td>Improvement</td><td><span class="muted">–</span></td><td>+2.1</td><td><span class="muted">–</span></td><td>+1.3</td></tr>
+</tbody></table></div>
+
+
+<h4 class="tbl-title">Table 3. DeepGlobe road segmentation</h4>
+<div class="tbl-wrap"><table class="rtable">
+<thead><tr><th>Method</th><th>IoU_road</th><th>Precision</th><th>Recall</th><th>F1</th></tr></thead>
+<tbody>
+<tr class="faded"><td>DDCTNet <span class="spec-tag">task-specific</span></td><td>64.27</td><td>79.02</td><td>78.10</td><td>78.24</td></tr>
+<tr class="faded"><td>Unet <span class="spec-tag">task-specific</span></td><td>62.94</td><td><span class="muted">–</span></td><td><span class="muted">–</span></td><td><span class="muted">–</span></td></tr>
+<tr class="faded"><td>D-LinkNet <span class="spec-tag">task-specific</span></td><td>63.00</td><td><span class="muted">–</span></td><td><span class="muted">–</span></td><td><span class="muted">–</span></td></tr>
+<tr class="faded"><td>CoANet <span class="spec-tag">task-specific</span></td><td>60.65</td><td>76.98</td><td>72.34</td><td>74.61</td></tr>
+<tr class="faded"><td>SGCN <span class="spec-tag">task-specific</span></td><td>53.92</td><td>72.95</td><td>68.25</td><td>72.31</td></tr>
+<tr class="faded"><td>DeepLabv3 <span class="spec-tag">task-specific</span></td><td>61.97</td><td>77.26</td><td>74.09</td><td>75.64</td></tr>
+<tr class="faded"><td>Segroad <span class="spec-tag">task-specific</span></td><td>66.23</td><td><span class="muted">–</span></td><td><span class="muted">–</span></td><td><span class="muted">–</span></td></tr>
+<tr class="faded"><td>CGC-Net <span class="spec-tag">task-specific</span></td><td>68.80</td><td>82.67</td><td>80.39</td><td>81.51</td></tr>
+<tr><td>SegMAN</td><td>48.12</td><td>70.25</td><td>68.10</td><td>69.16</td></tr>
+<tr><td>EoMT</td><td>52.52</td><td>72.88</td><td>71.35</td><td>72.10</td></tr>
+<tr><td>OffSeg</td><td>51.75</td><td>72.10</td><td>70.85</td><td>71.46</td></tr>
+<tr><td>MambaVision</td><td>57.28</td><td>75.32</td><td>74.50</td><td>74.91</td></tr>
+<tr class="ours"><td>DiGSeg (ours)</td><td>65.78</td><td>79.93</td><td>78.92</td><td>78.79</td></tr>
+<tr class="imp"><td>Improvement</td><td>+8.50</td><td>+4.61</td><td>+4.42</td><td>+3.88</td></tr>
+</tbody></table></div>
+<p class="tbl-note">Rows in <span class="spec-key">gray</span> are methods <strong>specifically designed for road / remote-sensing extraction</strong> — not a generalist comparison. DiGSeg leads all <strong>generalist</strong> methods (+8.50 IoU over the best one).</p>
+
+<h4 class="tbl-title">Table 4. Ablation on E-Step scheduling</h4>
+<div class="tbl-wrap"><table class="rtable">
+<thead><tr><th>E-Step</th><th>COCO</th><th>ADE20K</th><th>FPS</th></tr></thead>
+<tbody>
+<tr><td>1x1</td><td>48.2</td><td>56.8</td><td>11.27</td></tr>
+<tr><td>1x2</td><td>48.5</td><td>57.1</td><td>10.61</td></tr>
+<tr><td>4x2</td><td>50.5</td><td>58.5</td><td>5.82</td></tr>
+<tr><td>8x2</td><td>50.8</td><td>58.6</td><td>3.15</td></tr>
+<tr><td>20x50 (w/o trailing)</td><td>50.9</td><td>58.8</td><td>0.12</td></tr>
+</tbody></table></div>
+
+
+<h4 class="tbl-title">Table 5. MoNuSeg segmentation</h4>
+<div class="tbl-wrap"><table class="rtable">
+<thead><tr><th>Method</th><th>Dice</th><th>mIoU</th></tr></thead>
+<tbody>
+<tr class="faded"><td>MedT <span class="spec-tag">task-specific</span></td><td>79.55</td><td>66.17</td></tr>
+<tr class="faded"><td>SegDiff <span class="spec-tag">task-specific</span></td><td>81.59</td><td>69.00</td></tr>
+<tr class="faded"><td>cDAL <span class="spec-tag">task-specific</span></td><td>82.94</td><td>70.96</td></tr>
+<tr class="faded"><td>SAMPO <span class="spec-tag">task-specific</span></td><td>81.83</td><td>69.25</td></tr>
+<tr><td>SegMAN</td><td>74.17</td><td>58.94</td></tr>
+<tr><td>EoMT</td><td>74.82</td><td>59.77</td></tr>
+<tr><td>SAM2</td><td>44.51</td><td>29.81</td></tr>
+<tr><td>SAM3</td><td>51.56</td><td>45.75</td></tr>
+<tr class="ours"><td>DiGSeg</td><td>78.27</td><td>64.29</td></tr>
+<tr class="ours"><td>DiGSeg w/ threshold search</td><td>79.84</td><td>66.44</td></tr>
+<tr class="ours"><td>DiGSeg w/ BiomedCLIP</td><td>84.56</td><td>73.25</td></tr>
+</tbody></table></div>
+<p class="tbl-note">Rows in <span class="spec-key">gray</span> are <strong>medical-specialist</strong> models. Among generalist methods DiGSeg is strongest, and with a BiomedCLIP encoder it surpasses the specialists too.</p>
+
+        </div>
+    </section>
+
+    <!-- ============================================================== -->
+    <!-- ===== AUTHORS (dark, chips) ===== -->
+    <!-- ============================================================== -->
+    <section id="authors" class="authors">
+        <div class="container">
+            <div class="sec-head">
+                <span class="sec-eyebrow">Team</span>
+                <h2 class="sec-title">Authors &amp; Contributors</h2>
+            </div>
+
+            <!-- <div class="role-block">
+                <span class="role-tag lead">Project Leads</span>
+                <div class="name-chips">
+                    <span class="lead">Author One*</span>
+                    <span class="lead">Author Two*</span>
+                </div>
+                <div style="font-size:0.82rem; color:#9aa0c7; margin-top:8px; font-style:italic;">* Equal contribution</div>
+            </div>
+
+            <div class="role-block">
+                <span class="role-tag">Core Contributors</span>
+                <div class="name-chips">
+                    <span>Author Three</span>
+                    <span>Author Four</span>
+                    <span>Author Five</span>
+                    <span>Author Six</span>
+                </div>
+            </div>
+
+            <div class="role-block">
+                <span class="role-tag">Advisors</span>
+                <div class="name-chips">
+                    <span>Advisor One</span>
+                    <span>Advisor Two</span>
+                </div>
+            </div>
+
+            <div class="ack">
+                <strong style="color:#c9cdf2;">Acknowledgements.</strong> TODO: acknowledgements text.
+            </div> -->
+
+            <!-- BibTeX -->
+            <h3 class="subhead" style="color:#fff; margin-top:44px;">BibTeX</h3>
+            <div class="bibtex">
+                <button class="copy-btn" id="copy-bibtex" aria-label="Copy BibTeX">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                    </svg>
+                </button>
+                <pre id="bibtex-text">@article{wang2026diffusion,
+  title={Diffusion Model as a Generalist Segmentation Learner},
+  author={Wang, Haoxiao and Xiang, Antao and Sun, Haiyang and Sun, Peilin and Pan, Changhao and Chen, Yifu and Hong, Minjie and Wang, Weijie and Chen, Shuang and Chen, Yue and others},
+  journal={arXiv preprint arXiv:2604.24575},
+  year={2026}
+}</pre>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================== -->
+    <!-- ===== FOOTER ===== -->
+    <!-- ============================================================== -->
+    <footer class="footer">
+        <!-- TODO: optional footer logo -->
+        <!-- <img src="files/images/affiliation_logo.png" alt="TODO Affiliation"><br> -->
+        <span>© 2026 DiGSeg · Built for the project page.</span>
+    </footer>
+
+    <!-- ============================================================== -->
+    <!-- ===== JAVASCRIPT ===== -->
+    <!-- ============================================================== -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+
+            // ---- Sticky nav shadow ----
+            const nav = document.getElementById('main-nav');
+            window.addEventListener('scroll', () => {
+                nav.classList.toggle('scrolled', window.scrollY > 8);
+            }, { passive: true });
+
+            // ---- Tabs ----
+            const tabBtns = document.querySelectorAll('.tab-btn');
+            tabBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const tab = btn.dataset.tab;
+                    tabBtns.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+                    document.getElementById('panel-' + tab).classList.add('active');
+                });
+            });
+
+            // ---- Mobile tap-to-toggle reveal cards ----
+            const isTouch = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
+            if (isTouch) {
+                document.querySelectorAll('.reveal-card').forEach(card => {
+                    card.addEventListener('click', function () { this.classList.toggle('tapped'); });
+                });
+            }
+
+            // ---- Before/After compare slider (clip-path + thumbnail switcher) ----
+            (function () {
+                const wrap = document.getElementById('compare1');
+                if (!wrap) return;
+                const handle = document.getElementById('compare1-handle');
+                const before = document.getElementById('cmp-before');
+                const after = document.getElementById('cmp-after');
+                let dragging = false;
+
+                function setPos(clientX) {
+                    const rect = wrap.getBoundingClientRect();
+                    let pct = ((clientX - rect.left) / rect.width) * 100;
+                    pct = Math.max(0, Math.min(100, pct));
+                    wrap.style.setProperty('--pos', pct + '%');
+                }
+
+                handle.addEventListener('mousedown', e => { dragging = true; e.preventDefault(); });
+                window.addEventListener('mouseup', () => dragging = false);
+                window.addEventListener('mousemove', e => { if (dragging) setPos(e.clientX); });
+                handle.addEventListener('touchstart', () => dragging = true, { passive: true });
+                window.addEventListener('touchend', () => dragging = false);
+                window.addEventListener('touchmove', e => { if (dragging) setPos(e.touches[0].clientX); }, { passive: true });
+                // click anywhere on the strip to jump the handle there
+                wrap.addEventListener('click', e => setPos(e.clientX));
+
+                function loadCompare(inputSrc, outputSrc, selectedPick) {
+                    if (!inputSrc || !outputSrc) return;
+                    before.src = inputSrc;
+                    after.src = outputSrc;
+                    wrap.style.setProperty('--pos', '50%');
+                    document.querySelectorAll('.cmp-pick, .reveal-card').forEach(o => o.classList.remove('selected'));
+                    selectedPick.classList.add('selected');
+                    wrap.classList.remove('flash');
+                    void wrap.offsetWidth;
+                    wrap.classList.add('flash');
+                    document.getElementById('capabilities').scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+
+                // ---- Gallery and capability cards feed the comparator ----
+                document.addEventListener('click', function (e) {
+                    const p = e.target.closest('.cmp-pick, .reveal-card');
+                    if (!p) return;
+                    if (p.classList.contains('cmp-pick')) {
+                        loadCompare(p.dataset.in, p.dataset.out, p);
+                        return;
+                    }
+                    const inputImg = p.querySelector(':scope > img');
+                    const outputImg = p.querySelector('.prediction img');
+                    loadCompare(inputImg && inputImg.src, outputImg && outputImg.src, p);
+                });
+            })();
+
+            // ---- Active nav link on scroll ----
+            const sections = document.querySelectorAll('section[id], header[id]');
+            const navLinks = document.querySelectorAll('.nav-link');
+            function updateActiveNav() {
+                const y = window.scrollY + 120;
+                let current = '';
+                sections.forEach(s => { if (y >= s.offsetTop) current = s.id; });
+                navLinks.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + current));
+            }
+            window.addEventListener('scroll', updateActiveNav, { passive: true });
+            updateActiveNav();
+
+            // ---- BibTeX copy ----
+            const copyBtn = document.getElementById('copy-bibtex');
+            if (copyBtn) {
+                copyBtn.addEventListener('click', () => {
+                    navigator.clipboard.writeText(document.getElementById('bibtex-text').textContent).then(() => {
+                        copyBtn.classList.add('copied');
+                        setTimeout(() => copyBtn.classList.remove('copied'), 2000);
+                    });
+                });
+            }
+
+            // ---- Fade-in on scroll ----
+            const fadeObs = new IntersectionObserver(entries => {
+                entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+            }, { threshold: 0.1 });
+            document.querySelectorAll('.fade-in').forEach(el => fadeObs.observe(el));
+
+            // ---- Animate horizontal bars on scroll ----
+            const barObs = new IntersectionObserver(entries => {
+                entries.forEach(e => {
+                    if (e.isIntersecting) {
+                        e.target.querySelectorAll('.hbar-fill').forEach((f, i) => {
+                            const w = f.getAttribute('data-width') || '0%';
+                            f.style.width = '0%';
+                            setTimeout(() => { f.style.width = w; }, 90 * i);
+                        });
+                        barObs.unobserve(e.target);
+                    }
+                });
+            }, { threshold: 0.25 });
+            document.querySelectorAll('.chart-card').forEach(c => barObs.observe(c));
+        });
+    </script>
+
+</body>
+
+</html>
